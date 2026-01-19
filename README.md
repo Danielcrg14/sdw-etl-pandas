@@ -1,57 +1,36 @@
+
 ````md
-# Santander 2025 – Ciência de Dados com Python | Desafio ETL (Santander Dev Week 2023)
+# Santander 2025 – Ciência de Dados com Python | Desafio ETL (Pandas)
 
-Este repositório foi desenvolvido para o **desafio de portfólio** do curso **Santander 2025 – Ciência de Dados com Python**, com foco em demonstrar claramente o fluxo **ETL (Extração, Transformação e Carregamento)** usando **Python + Pandas**.
+Este repositório foi criado para o **desafio de portfólio** do curso **Santander 2025 – Ciência de Dados com Python**, com foco em demonstrar claramente o fluxo **ETL (Extração, Transformação e Carregamento)** usando **Python + Pandas**.
 
-A ferramenta específica (API, arquivo ou IA) é menos importante do que comprovar que você entende **como os dados fluem** por cada etapa do pipeline.
+## ✅ Abordagem escolhida (Alternativa 2 — CSV completo)
+Para cumprir o desafio sem depender de uma API externa, utilizei a **Alternativa 2 (Arquivo CSV completo)**:
 
----
-
-## ✅ Abordagem escolhida (API indisponível)
-
-Para não depender da API do projeto original, foi aplicada a:
-
-### **Alternativa 2 — Arquivo CSV Completo**
-Em vez de um CSV apenas com IDs, este projeto utiliza um arquivo CSV contendo as colunas necessárias para executar o ETL localmente:
-
-- `UserID`
-- `name`
-- `account`
-- `card`
-
-Assim, a etapa **Extract** lê o CSV, a etapa **Transform** gera mensagens personalizadas e a etapa **Load** salva os resultados em arquivos.
+- **Entrada (Extract):** `data/SDW2023.csv` com colunas `UserID, name, account, card`
+- **Transform:** gera uma mensagem curta (até 100 caracteres) sobre investimentos para cada usuário
+- **Saída (Load):** salva os resultados localmente em:
+  - `output/news.csv`
+  - `output/users_with_news.json`
 
 ---
 
 ## 🔁 Fluxo ETL (Extract → Transform → Load)
 
-### 1) **Extract (Extração)**
-Lê os dados do arquivo:
+### 1) Extract (Extração)
+Leitura do CSV completo `data/SDW2023.csv` e carregamento em um **DataFrame** do Pandas.
 
-- `data/SDW2023.csv`
+### 2) Transform (Transformação)
+Criação de uma coluna `message` com uma mensagem personalizada (até 100 caracteres) sobre a importância dos investimentos.
 
-E carrega em um **DataFrame** do Pandas.
-
----
-
-### 2) **Transform (Transformação)**
-Para cada usuário, gera uma mensagem curta sobre a **importância dos investimentos**:
-
-- Mensagem com **até 100 caracteres**
-- Uma mensagem por usuário
-- O resultado é adicionado em uma nova coluna: `message`
+### 3) Load (Carregamento)
+Geração dos arquivos finais:
+- `output/news.csv` (tabela final com mensagens)
+- `output/users_with_news.json` (estrutura similar ao formato do lab, com `news`)
 
 ---
 
-### 3) **Load (Carregamento)**
-Salva o resultado localmente, gerando dois arquivos:
-
-- `output/news.csv` → tabela final com as mensagens geradas
-- `output/users_with_news.json` → estrutura similar ao formato do lab original, incluindo `news`
-
----
-
-## 📁 Estrutura do Projeto
+## 📁 Estrutura do projeto
 
 ```text
 sdw-etl-offline/
@@ -65,13 +44,13 @@ sdw-etl-offline/
 └─ .gitignore
 ````
 
-> A pasta `output/` é gerada automaticamente e está no `.gitignore`.
+> A pasta `output/` é gerada automaticamente ao executar o script e está ignorada no Git (`.gitignore`).
 
 ---
 
-## ▶️ Como Executar
+## ▶️ Como executar
 
-### 1) (Opcional) Ativar ambiente virtual
+### 1) (Opcional) Criar e ativar ambiente virtual
 
 ```bash
 python -m venv .venv
@@ -85,7 +64,7 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-### 3) Rodar o ETL
+### 3) Executar o ETL
 
 ```bash
 python src/etl_sdw_pandas.py
@@ -93,7 +72,7 @@ python src/etl_sdw_pandas.py
 
 ---
 
-## 📌 Entradas e Saídas
+## 📌 Entrada e saídas
 
 ### Entrada
 
@@ -109,37 +88,18 @@ UserID,name,account,card
 2,Bruno Almeida,00002-2,**** **** **** 2222
 ```
 
-### Saída
-
-Após executar o script, serão gerados:
+### Saídas geradas
 
 * `output/news.csv`
 * `output/users_with_news.json`
 
 ---
 
-## 🧠 O que este projeto demonstra (competências)
+## 🧠 O que este projeto demonstra
 
-* Leitura e manipulação de dados com **Pandas**
-* Implementação de um pipeline ETL completo
-* Validação mínima de dados (colunas obrigatórias e IDs válidos)
-* Geração de outputs em formatos utilizados no mercado (**CSV e JSON**)
-* Organização de repositório para portfólio no GitHub
+* Implementação de um pipeline **ETL** completo em Python
+* Leitura e manipulação de dados com **pandas**
+* Geração de saída em **CSV** e **JSON**
+* Organização de repositório no GitHub para portfólio
 
----
-
-## 📎 Observação
-
-O foco deste desafio é **entender e provar o fluxo ETL**.
-A geração de mensagens pode ser feita com regras simples (como neste projeto) ou substituída por IA (OpenAI), sem mudar a estrutura do pipeline.
-
----
-
-## 👤 Autor
-
-Danielcrg14
-Repositório: `sdw-etl-pandas`
-
-```
-::contentReference[oaicite:0]{index=0}
-```
+````
